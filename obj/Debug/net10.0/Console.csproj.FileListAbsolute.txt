@@ -1,0 +1,16 @@
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.AssemblyInfoInputs.cache
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.AssemblyInfo.cs
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.csproj.CoreCompileInputs.cache
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.exe
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.deps.json
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.runtimeconfig.json
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.dll
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.pdb
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.dll
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\refint\Console.dll
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.pdb
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.genruntimeconfig.cache
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\ref\Console.dll
+C:\Users\bobby\Desktop\Console\bin\Debug\net10.0\Console.runtimeconfig.dev.json
+C:\Users\bobby\Desktop\Console\obj\Debug\net10.0\Console.csproj.Up2Date
