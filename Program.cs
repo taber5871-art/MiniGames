@@ -26,8 +26,8 @@ namespace RPS
                 {
                     Console.WriteLine(fruits[index]);
                     int result = PlayGame(index, out aimove);
-                    string ai_result = string.Join("Paper", "Rock", "Scissors", result);
-                    Console.WriteLine(ai_result);
+                    //string ai_result = string.Join("Paper", "Rock", "Scissors", result);
+                    Console.WriteLine(result);
                     continue;
                 }
                 else
