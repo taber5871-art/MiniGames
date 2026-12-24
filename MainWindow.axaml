@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="using:randomutils"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="350"
+        Width="400" Height="400"
+        MinWidth="400" MinHeight="400"
+        MaxWidth="400" MaxHeight="400"
+        x:Class="randomutils.MainWindow"
+        Title="randomutils">
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Grid Grid.Row="0" Background="Black" Height="50">
+            <Label Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontWeight="Bold">
+                Welcome To randomutils
+            </Label>
+        </Grid>
+        <!--MainWindow-->
+        <Grid Grid.Row="1" Background="DarkGray">
+            <StackPanel x:Name="MainMenu" HorizontalAlignment="Center" VerticalAlignment="Top">
+                 <Button x:Name="StartGame" Click="OnStartGameClick" FontWeight="ExtraBold" Background="White" Foreground="Black" Content="Start Game" Width="200" Height="50" Margin="0,10,0,0"/>
+                 <Button x:Name="Settings" FontWeight="Heavy" Background="White" Foreground="Black" Content="Settings" Width="200" Height="50"/>
+                <Label x:Name="Smile" Content=":)" Margin="290,-115,0,0" FontSize="100" Foreground="Black"/>
+            </StackPanel>
+
+            <StackPanel x:Name="RPS" IsVisible="False" VerticalAlignment="Center">
+                <Button x:Name="Rock_Clicked" Click="OnRockClicked" Foreground="Black" Background="White" HorizontalContentAlignment="Center" HorizontalAlignment="Center" Width="190">Rock</Button>
+                <Button x:Name="Paper_Clicked" Click="OnPaperClicked" Foreground="Black" Background="White" HorizontalContentAlignment="Center" HorizontalAlignment="Center" Width="190">Paper</Button>
+                <Button x:Name="Scissors_Clicked" Click="OnScissorsClicked" Foreground="Black" Background="White" HorizontalContentAlignment="Center" HorizontalAlignment="Center" Width="190">Scissors</Button>
+                 
+            </StackPanel>
+
+            <StackPanel IsVisible="False" x:Name="WinOrLose" VerticalAlignment="Center" >
+                <Label x:Name="WIN_LOSE" FontSize="20" Content="(Error: Could not Print)" HorizontalAlignment="Center"/>
+                <Label x:Name="Ai_Result" Content="Ai Picked: Error(Could not Load result)" HorizontalAlignment="Center" FontSize="15"/>  
+                <Button x:Name="PlayAgain" Background="White" Foreground="Black" Click="OnPlayAgainClick" Content="Play Again" HorizontalContentAlignment="Center" HorizontalAlignment="Center" Width="200" Height="50"/>
+            </StackPanel>
+            
+        </Grid>
+
+        <Grid Grid.Row="2" Background="White" Height="17">
+            <Label x:Name="Input" Foreground="Black" Height="23" Margin="0,-1,0,0">
+                Waiting for player input...
+            </Label>
+        </Grid>
+
+    </Grid>
+</Window>
