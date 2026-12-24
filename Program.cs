@@ -1,42 +1,140 @@
-﻿using System;
-using System.Numerics;
+using Avalonia;
+using System;
 using System.Runtime.InteropServices;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 
+namespace randomutils;
 
-namespace RPS
+// UI
+public partial class MainWindow : Window
 {
+    public int Player_choice;
+    private void OnStartGameClick(object? sender, RoutedEventArgs e)
+    {
+        Settings.IsVisible = false;
+        StartGame.IsVisible = false;
+        Smile.IsVisible = false;
+        Input.IsVisible = false;
+        RPS.IsVisible = true;
+
+    }
+
+    private void OnRockClicked(object? sender, RoutedEventArgs e)
+    {
+        RPS.IsVisible = false;
+        WinOrLose.IsVisible = true;
+        Player_choice = (int)Engine.Choice.Rock;
+        Player.RunGameLoop(this);
+    }
+
+    private void OnPaperClicked(object? sender, RoutedEventArgs e)
+    {
+        RPS.IsVisible = false;
+        WinOrLose.IsVisible = true;
+        Player_choice = (int)Engine.Choice.Paper;
+        Player.RunGameLoop(this);
+    }
+
+    private void OnScissorsClicked(object? sender, RoutedEventArgs e)
+    {
+        RPS.IsVisible = false;
+        WinOrLose.IsVisible = true;
+        Player_choice = (int)Engine.Choice.Scissors;
+        Player.RunGameLoop(this);
+    }
+
+    private void OnPlayAgainClick(object? sender, RoutedEventArgs e)
+    {
+        WinOrLose.IsVisible = false;
+        RPS.IsVisible = true;
+        Input.IsVisible = true;
+        MainMenu.IsVisible = true;
+        
+        
+    }
+
+
+
+    class Program
+    {
+        [STAThread]
+        public static void Main(string[] args) => BuildAvaloniaApp()
+            .StartWithClassicDesktopLifetime(args);
+
+        public static AppBuilder BuildAvaloniaApp()
+            => AppBuilder.Configure<App>()
+                .UsePlatformDetect()
+#if DEBUG
+            .WithDeveloperTools()
+#endif
+                .WithInterFont()
+                .LogToTrace();
+    }
+
+    // Game Logic
     public class Player
     {
-        [DllImport("rpsEngine.dll", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int PlayGame(int player, out int aiMove);
+        [DllImport("randomutilsincludes.dll", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int PlayRPSGame(int player, out int aiMove);
 
-        static void Main()
+
+        public static void RunGameLoop(MainWindow window)
         {
-            while (true)
+
+            int PlayerChoice = window.Player_choice;
+            ;
+
+            try
             {
-                Console.Write("Item: ");
-                string player = Console.ReadLine();
-                string[] fruits = { "Paper", "Rock", "Scissors" };
+                int Result = PlayRPSGame(PlayerChoice, out int AIChoice);
 
-
-                // Returns 1 because lists start counting at 0
-                int index = Array.IndexOf(fruits, player);
-                int aimove = 0;
-                if (index >= 0)
+                if (Result == (int)Engine.Result.Tie)
                 {
-                    Console.WriteLine(fruits[index]);
-                    int result = PlayGame(index, out aimove);
-                    //string ai_result = string.Join("Paper", "Rock", "Scissors", result);
-                    Console.WriteLine(result);
-                    continue;
+                    window.WIN_LOSE.Content = "You Tied";
+                    window.Ai_Result.Content = $"Ai Picked: {(String)Enum.GetName(typeof(Engine.Choice), AIChoice)}";
                 }
-                else
+                else if (Result == (int)Engine.Result.Win)
                 {
-                    Console.WriteLine("Choice not found!");
+                    window.WIN_LOSE.Content = "You Won!";
+                    window.Ai_Result.Content = $"Ai Picked: {(String)Enum.GetName(typeof(Engine.Choice), AIChoice)}";
                 }
-
+                else if (Result == (int)Engine.Result.Lose)
+                {
+                    window.WIN_LOSE.Content = "You Lost!";
+                    window.Ai_Result.Content = $"Ai Picked: {(String)Enum.GetName(typeof(Engine.Choice), AIChoice)}";
+                }
             }
-        }
+            catch (Exception ex)
+            {
+                string dllPath = System.IO.Path.Combine(AppContext.BaseDirectory, "randomutilsincludes.dll");
+                long fileSize = System.IO.File.Exists(dllPath) ? new System.IO.FileInfo(dllPath).Length : -1;
+                window.WIN_LOSE.Content = $"App={RuntimeInformation.ProcessArchitecture} | DLL Size={fileSize} bytes\n{ex.GetType().Name}: {ex.Message}";
+            }
 
+
+
+
+            // Code For Console
+
+            /* Console.Write("Item: ");
+             string player = Console.ReadLine()?.Trim();
+             string[] rpslist = { "Paper", "Rock", "Scissors" };
+
+
+             // Returns 1 because lists start counting at 0
+             int index = Array.IndexOf(rpslist, player);
+             int aimove = 0;
+             if (index >= 0)
+             {
+                 int result = PlayGame(index, out aimove);
+                 //Console.WriteLine(result);
+                 continue;
+             }
+             else
+             {
+                 Console.WriteLine("Choice not found!");
+             } */
+        }
     }
 }
